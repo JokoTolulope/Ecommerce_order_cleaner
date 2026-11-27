@@ -11,4 +11,23 @@ orders = [
     {"id": 8, "customer": "  david O.  ", "price": "15", "item": "Charger "},
 ]
 
+# print(orders)
+
+#Create function to clean data
+
+def clean_name(name):
+    words = name.split()
+    joined = " ".join(words)
+    return joined.title()
+
+
+#Test Function
+#clean_name("     tolu     JOKO")
+
+for order in orders:
+    order["customer"] = clean_name(order["customer"])
+
 print(orders)
+
+
+
