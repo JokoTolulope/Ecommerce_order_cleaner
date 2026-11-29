@@ -99,5 +99,10 @@ print(prices)
 revenue = sum(prices)
 print(revenue)
 
+# Get the biggest order from the orders list
+biggest_order = max(valid_orders, key = lambda order: order["price"] )
+print(biggest_order)
 
-
+#Final report
+final_report = f"valid orders: {len(valid_orders)}, Bad orders: {bad_count}, Total revenue: ${revenue}, Biggest order: {biggest_order["customer"]} ({biggest_order["price"]})"
+print(final_report)
