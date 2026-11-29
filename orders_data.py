@@ -27,7 +27,48 @@ def clean_name(name):
 for order in orders:
     order["customer"] = clean_name(order["customer"])
 
+# print(orders)
+
+# Fix price
+# float("abc")
+# float("")
+# float(None)
+# TypeError: float() argument must be a string or a real number, not 'NoneType'
+# ValueError: could not convert string to float: 'abc'
+
+
+def clean_price(price):
+    try:
+        remove_symbl = price.replace("$","")
+        cleaned = float(remove_symbl)
+        return cleaned
+    except (TypeError, ValueError, AttributeError):
+        return None
+    
+# Test function
+# print(clean_price("25.5"))
+# print(clean_price("$45.00"))
+# print(clean_price("abc"))
+# print(clean_price(None))
+# print(clean_price(""))
+
+# Use function to clean orders price
+for order in orders:
+    order["price"] = clean_price(order["price"])
+
+# print(orders)
+
+# clean item
+def clean_item(item):
+    clean_space = item.strip()
+    cleaned_item = clean_space.title()
+    return cleaned_item
+
+for order in orders:
+    order["item"] = clean_item(order["item"])
+
 print(orders)
+        
 
 
 
