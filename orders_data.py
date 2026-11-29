@@ -71,4 +71,33 @@ print(orders)
         
 
 
+# order summary
+valid_orders = []
+for order in orders:
+    if order["price"] is not None:
+        valid_orders.append(order)
+
+print(valid_orders)
+
+# same action as previous, just as list comprehension
+# '''valid_order = [order for order in orders if order["price"] is not None]
+# print(valid_order)'''
+
+print(len(valid_orders))
+print(len(orders))
+bad_count = len(orders) - len(valid_orders)
+print(bad_count)
+
+# calculate total revenue for orders
+prices = []
+for order in valid_orders:
+    prices.append(order["price"])
+    
+# prices = [order["price"] for order in valid_orders]
+
+print(prices)
+revenue = sum(prices)
+print(revenue)
+
+
 
