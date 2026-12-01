@@ -39,6 +39,7 @@ class OrderCleaner:
             order["customer"] = self.clean_name(order["customer"])
             order["price"] = self.clean_price(order["price"])
             order["item"] = self.clean_item(order["item"])
+        return orders
     
     def get_valid_orders(self):
         valid_orders = []
@@ -71,5 +72,5 @@ if __name__ == "__main__":
     from orders_data import orders
     
     cleaner = OrderCleaner(orders)
-    cleaner.clean_all()
+    print(cleaner.clean_all())
     cleaner.summary()
