@@ -11,98 +11,65 @@ orders = [
     {"id": 8, "customer": "  david O.  ", "price": "15", "item": "Charger "},
 ]
 
-# print(orders)
 
-#Create function to clean data
-
-def clean_name(name):
-    words = name.split()
-    joined = " ".join(words)
-    return joined.title()
-
-
-#Test Function
-#clean_name("     tolu     JOKO")
-
-for order in orders:
-    order["customer"] = clean_name(order["customer"])
-
-# print(orders)
-
-# Fix price
-# float("abc")
-# float("")
-# float(None)
-# TypeError: float() argument must be a string or a real number, not 'NoneType'
-# ValueError: could not convert string to float: 'abc'
-
-
-def clean_price(price):
-    try:
-        remove_symbl = price.replace("$","")
-        cleaned = float(remove_symbl)
-        return cleaned
-    except (TypeError, ValueError, AttributeError):
-        return None
+class OrderCleaner:
+    def __init__(self, orders):
+        self.orders = orders
     
-# Test function
-# print(clean_price("25.5"))
-# print(clean_price("$45.00"))
-# print(clean_price("abc"))
-# print(clean_price(None))
-# print(clean_price(""))
-
-# Use function to clean orders price
-for order in orders:
-    order["price"] = clean_price(order["price"])
-
-# print(orders)
-
-# clean item
-def clean_item(item):
-    clean_space = item.strip()
-    cleaned_item = clean_space.title()
-    return cleaned_item
-
-for order in orders:
-    order["item"] = clean_item(order["item"])
-
-print(orders)
+    def clean_name(self, name):
+        words = name.split()
+        joined = " ".join(words)
+        return joined.title()
+    
+    def clean_price(self, price):
+        try:
+            remove_symbl = price.replace("$","")
+            cleaned = float(remove_symbl)
+            return cleaned
+        except (TypeError, ValueError, AttributeError):
+            return None
+    
+    def clean_item(self, item):
+        clean_space = item.strip()
+        cleaned_item = clean_space.title()
+        return cleaned_item
+    
+    def clean_all(self):
+        for order in self.orders:
+            order["customer"] = self.clean_name(order["customer"])
+            order["price"] = self.clean_price(order["price"])
+            order["item"] = self.clean_item(order["item"])
+    
+    def get_valid_orders(self):
+        valid_orders = []
+        for order in self.orders:
+            if order["price"] is not None:
+                valid_orders.append(order)
+        return valid_orders
+        
+    def total_revenue(self):
+         valid_orders = self.get_valid_orders()
+         return sum([order["price"] for order in valid_orders])  
+        
+    
+    def biggest_order(self):
+        valid_orders = self.get_valid_orders()
+        return max(valid_orders, key = lambda order: order["price"] )
+    
+    def summary(self):
+        valid = self.get_valid_orders()
+        biggest = self.biggest_order()
+        revenue = self.total_revenue()
+        bad_order = len(self.orders) - len(valid)
+        print(f"valid orders: {len(valid)}")
+        print(f"Bad orders: {bad_order}")
+        print(f"Total revenue: ${revenue:.2f}")
+        print(f"Biggest order: {biggest["customer"]} (${biggest["price"]:.2f})")
         
 
-
-# order summary
-valid_orders = []
-for order in orders:
-    if order["price"] is not None:
-        valid_orders.append(order)
-
-print(valid_orders)
-
-# same action as previous, just as list comprehension
-# '''valid_order = [order for order in orders if order["price"] is not None]
-# print(valid_order)'''
-
-print(len(valid_orders))
-print(len(orders))
-bad_count = len(orders) - len(valid_orders)
-print(bad_count)
-
-# calculate total revenue for orders
-prices = []
-for order in valid_orders:
-    prices.append(order["price"])
+if __name__ == "__main__":
+    from orders_data import orders
     
-# prices = [order["price"] for order in valid_orders]
-
-print(prices)
-revenue = sum(prices)
-print(revenue)
-
-# Get the biggest order from the orders list
-biggest_order = max(valid_orders, key = lambda order: order["price"] )
-print(biggest_order)
-
-#Final report
-final_report = f"valid orders: {len(valid_orders)}, Bad orders: {bad_count}, Total revenue: ${revenue}, Biggest order: {biggest_order["customer"]} ({biggest_order["price"]})"
-print(final_report)
+    cleaner = OrderCleaner(orders)
+    cleaner.clean_all()
+    cleaner.summary()
